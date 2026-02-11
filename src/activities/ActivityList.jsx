@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-export default function ActivityList({ activities }) {
-  return (
-    <ul>
-      {activities.map((activity) => (
-        <li key={activity.id}>{activity.name}</li>
-=======
 import ActivityListItem from "./ActivityListItem";
 
 export default function ActivityList({ activities, syncActivities }) {
@@ -16,7 +9,6 @@ export default function ActivityList({ activities, syncActivities }) {
           activity={activity}
           syncActivities={syncActivities}
         ></ActivityListItem>
->>>>>>> 91757c8 (creating individual list items and delete buttons)
       ))}
     </ul>
   );
