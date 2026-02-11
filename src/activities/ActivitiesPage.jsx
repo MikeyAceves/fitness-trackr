@@ -19,7 +19,11 @@ export default function ActivitiesPage() {
   return (
     <>
       <h1>Activities</h1>
+<<<<<<< HEAD
       <ActivityList activities={activities} />
+=======
+      <ActivityList activities={activities} syncActivities={syncActivities} />
+>>>>>>> 91757c8 (creating individual list items and delete buttons)
       <ActivityForm syncActivities={syncActivities} />
     </>
   );

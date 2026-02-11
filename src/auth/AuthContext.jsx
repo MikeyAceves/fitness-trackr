@@ -13,7 +13,11 @@ const API = import.meta.env.VITE_API;
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
+<<<<<<< HEAD
   const [token, setToken] = useState();
+=======
+  const [token, setToken] = useState(sessionStorage.getItem("token"));
+>>>>>>> 91757c8 (creating individual list items and delete buttons)
 
   const register = async (credentials) => {
     const response = await fetch(API + "/users/register", {
@@ -26,6 +30,10 @@ export function AuthProvider({ children }) {
       throw Error(result.message);
     }
     setToken(result.token);
+<<<<<<< HEAD
+=======
+    sessionStorage.setItem("token", result.token);
+>>>>>>> 91757c8 (creating individual list items and delete buttons)
   };
 
   const login = async (credentials) => {
@@ -39,9 +47,19 @@ export function AuthProvider({ children }) {
       throw Error(result.message);
     }
     setToken(result.token);
+<<<<<<< HEAD
   };
 
   const logout = () => setToken(null);
+=======
+    sessionStorage.setItem("token", result.token);
+  };
+
+  const logout = () => {
+    setToken(null);
+    sessionStorage.removeItem("token");
+  };
+>>>>>>> 91757c8 (creating individual list items and delete buttons)
 
   const value = { token, register, login, logout };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
